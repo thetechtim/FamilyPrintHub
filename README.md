@@ -2,7 +2,21 @@
 
 Eine lokale, deutschsprachige Wunschliste für 3D-Drucke. Familienmitglieder können Wünsche eintragen und die gemeinsame Liste ansehen. Druckverantwortliche pflegen den Status. MakerWorld-Links öffnen die Modellseite in einem neuen Tab.
 
-## Start mit Docker Compose
+## Einfache Installation
+
+Ihr benötigt einen laufenden Docker-Dienst mit Docker Compose. Falls Docker fehlt, folgt zuerst der [Docker-Anleitung](https://docs.docker.com/get-docker/). Python muss auf dem Rechner nicht installiert sein.
+
+1. Den gesamten Projektordner auf den Rechner kopieren oder entpacken.
+2. Docker starten.
+3. Unter Windows **`install.cmd`** doppelt anklicken. Unter Linux ein Terminal im Projektordner öffnen und `bash install.sh` ausführen.
+4. Den Anweisungen zur Erstellung des Administratorkontos folgen. Beim Eingeben des Passworts werden keine Zeichen angezeigt.
+5. Die App öffnet sich unter [http://localhost:8000](http://localhost:8000). Den angezeigten Familiencode an die Familienmitglieder weitergeben.
+
+Der Installer erstellt bei Bedarf die lokale Konfiguration, baut den Container und richtet die Datenbank ein. Er wartet auf den erfolgreichen Start. Bei erneutem Aufruf bleiben Einstellungen und Daten erhalten. Ein vorhandenes aktives Administratorkonto wird übernommen. Der erste Start kann wegen der Downloads länger dauern.
+
+Falls die Einrichtung fehlschlägt, zeigt der Installer die betroffenen Schritte an. Docker starten oder den gemeldeten Fehler beheben und den Installer erneut ausführen. Die App ist in dieser Konfiguration nur auf dem Rechner erreichbar, auf dem Docker läuft.
+
+## Start mit Docker Compose von Hand
 
 Voraussetzungen sind Docker mit Docker Compose und ein laufender Docker-Dienst.
 
