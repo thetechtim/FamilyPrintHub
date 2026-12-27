@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}Druckwünsche · FamilyPrintHub{% endblock %}
+{% block content %}
+<h1>Druckwünsche</h1>
+<a href="{% url 'printjobs:create' %}">Neuer Druckwunsch</a>
+<form method="get">{{ filter_form.as_p }}<button>Filtern</button> <a href="{% url 'printjobs:list' %}">Zurücksetzen</a></form>
+<div class="job-list">
+{% for job in jobs %}
+  <article class="job-card">
+    <h2><a href="{% url 'printjobs:detail' job.pk %}">{{ job.title }}</a></h2>
+    <p>{{ job.get_status_display }} · {{ job.requester.username }} · {{ job.quantity }} Stück</p>
+    {% if job.model_url %}<a href="{{ job.model_url }}" target="_blank" rel="noopener noreferrer">{% if job.is_makerworld %}MakerWorld öffnen{% else %}Modell öffnen{% endif %}</a>{% endif %}
+  </article>
+{% empty %}<p>Keine passenden Druckwünsche vorhanden.</p>{% endfor %}
+</div>
+{% endblock %}

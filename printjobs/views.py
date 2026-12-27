@@ -1,0 +1,90 @@
+from django.contrib import messages
+from django.contrib.auth.decorators import login_required
+from django.core.exceptions import PermissionDenied
+from django.shortcuts import get_object_or_404, redirect, render
+from django.views.decorators.http import require_POST
+
+from accounts.roles import can_manage_prints
+from .forms import FilterForm, PrintJobForm, StatusForm
+from .models import PrintJob
+
+
+def can_edit(user, job):
+    return user.pk == job.requester_id and job.status == PrintJob.Status.NEW
+
+
+@login_required
+def job_list(request):
+    jobs = PrintJob.objects.select_related("requester")
+    form = FilterForm(request.GET or None)
+    if form.is_valid():
+        if form.cleaned_data["q"]:
+            jobs = jobs.filter(title__icontains=form.cleaned_data["q"])
+        if form.cleaned_data["status"]:
+            jobs = jobs.filter(status=form.cleaned_data["status"])
+        if form.cleaned_data["requester"]:
+            jobs = jobs.filter(requester=form.cleaned_data["requester"])
+    return render(request, "printjobs/list.html", {"jobs": jobs, "filter_form": form})
+
+
+@login_required
+def job_detail(request, pk):
+    job = get_object_or_404(PrintJob.objects.select_related("requester"), pk=pk)
+    manager = can_manage_prints(request.user)
+    return render(request, "printjobs/detail.html", {
+        "job": job, "can_edit": can_edit(request.user, job),
+        "status_form": StatusForm(job=job) if manager else None,
+    })
+
+
+@login_required
+def job_create(request):
+    form = PrintJobForm(request.POST if request.method == "POST" else None)
+    if request.method == "POST" and form.is_valid():
+        job = form.save(commit=False)
+        job.requester = request.user
+        job.save()
+        messages.success(request, "Druckwunsch wurde eingetragen.")
+        return redirect("printjobs:detail", pk=job.pk)
+    return render(request, "printjobs/form.html", {"form": form, "heading": "Neuer Druckwunsch"})
+
+
+@login_required
+def job_edit(request, pk):
+    job = get_object_or_404(PrintJob, pk=pk)
+    if not can_edit(request.user, job):
+        raise PermissionDenied
+    form = PrintJobForm(request.POST if request.method == "POST" else None, instance=job)
+    if request.method == "POST" and form.is_valid():
+        form.save()
+        messages.success(request, "Druckwunsch wurde gespeichert.")
+        return redirect("printjobs:detail", pk=job.pk)
+    return render(request, "printjobs/form.html", {"form": form, "heading": "Druckwunsch bearbeiten"})
+
+
+@login_required
+@require_POST
+def job_delete(request, pk):
+    job = get_object_or_404(PrintJob, pk=pk)
+    if not can_edit(request.user, job):
+        raise PermissionDenied
+    job.delete()
+    messages.success(request, "Druckwunsch wurde gelöscht.")
+    return redirect("printjobs:list")
+
+
+@login_required
+@require_POST
+def job_status(request, pk):
+    if not can_manage_prints(request.user):
+        raise PermissionDenied
+    job = get_object_or_404(PrintJob, pk=pk)
+    form = StatusForm(request.POST, job=job)
+    if form.is_valid():
+        job.status = form.cleaned_data["status"]
+        job.save(update_fields=["status"])
+        messages.success(request, "Druckstatus wurde geändert.")
+        return redirect("printjobs:detail", pk=job.pk)
+    return render(request, "printjobs/detail.html", {
+        "job": job, "can_edit": can_edit(request.user, job), "status_form": form,
+    }, status=400)

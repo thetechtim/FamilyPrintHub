@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% block title %}{{ heading }} · FamilyPrintHub{% endblock %}
+{% block content %}
+<h1>{{ heading }}</h1>
+<form method="post">{% csrf_token %}{{ form.as_p }}<button>Speichern</button></form>
+<p><a href="{% url 'printjobs:list' %}">Zur Wunschliste</a></p>
+{% endblock %}
