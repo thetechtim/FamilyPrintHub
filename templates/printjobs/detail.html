@@ -2,6 +2,8 @@
 {% block title %}{{ job.title }} · FamilyPrintHub{% endblock %}
 {% block content %}
 <p><a href="{% url 'printjobs:list' %}">Zur Wunschliste</a></p>
+<section class="panel">
+<span class="status status-{{ job.status }}">{{ job.get_status_display }}</span>
 <h1>{{ job.title }}</h1>
 <dl>
   <dt>Status</dt><dd>{{ job.get_status_display }}</dd>
@@ -13,11 +15,12 @@
   {% if job.model_url %}<dt>Modell</dt><dd><a href="{{ job.model_url }}" target="_blank" rel="noopener noreferrer">{% if job.is_makerworld %}MakerWorld öffnen{% else %}Modell öffnen{% endif %}</a></dd>{% endif %}
 </dl>
 {% if can_edit %}
-  <a href="{% url 'printjobs:edit' job.pk %}">Bearbeiten</a>
-  <form method="post" action="{% url 'printjobs:delete' job.pk %}">{% csrf_token %}<button>Löschen</button></form>
+  <div class="actions"><a class="button" href="{% url 'printjobs:edit' job.pk %}">Bearbeiten</a>
+  <form method="post" action="{% url 'printjobs:delete' job.pk %}" onsubmit="return confirm('Druckwunsch wirklich löschen?')">{% csrf_token %}<button class="button-danger">Löschen</button></form></div>
 {% endif %}
 {% if status_form %}
   <h2>Status ändern</h2>
   <form method="post" action="{% url 'printjobs:status' job.pk %}">{% csrf_token %}{{ status_form.as_p }}<button>Status speichern</button></form>
 {% endif %}
+</section>
 {% endblock %}

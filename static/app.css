@@ -1,0 +1,72 @@
+:root {
+  color-scheme: light;
+  --ink: #192e32;
+  --muted: #52696e;
+  --accent: #006d68;
+  --accent-dark: #00524e;
+  --line: #d7e2e0;
+  --paper: #fff;
+  --background: #f3f6f3;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--ink);
+  background: var(--background);
+  line-height: 1.55;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+a { color: var(--accent); text-underline-offset: .18em; }
+a:hover { color: var(--accent-dark); }
+button, input, select, textarea { font: inherit; }
+button, .button { border: 0; border-radius: .65rem; background: var(--accent); color: white; font-weight: 650; padding: .65rem 1rem; cursor: pointer; text-decoration: none; display: inline-block; }
+button:hover, .button:hover { background: var(--accent-dark); color: white; }
+:focus-visible { outline: 3px solid #d48731; outline-offset: 3px; }
+.topbar { background: var(--paper); border-bottom: 1px solid var(--line); }
+.topbar-inner, .container { max-width: 1120px; margin: auto; padding: 0 1.5rem; }
+.topbar-inner { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.brand { display: inline-flex; align-items: center; gap: .6rem; color: var(--ink); text-decoration: none; font-weight: 760; font-size: 1.2rem; letter-spacing: -.035em; }
+.brand-mark { width: 36px; height: 36px; color: var(--accent); }
+.account-nav, .actions { display: flex; align-items: center; flex-wrap: wrap; gap: .8rem; }
+.account-name, .meta, .subtitle { color: var(--muted); }
+.button-quiet { background: transparent; color: var(--accent); padding: .4rem .6rem; }
+.container { padding-top: 2.5rem; padding-bottom: 4rem; }
+.page-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.8rem; }
+.eyebrow { color: var(--accent); font-weight: 750; text-transform: uppercase; letter-spacing: .12em; font-size: .75rem; margin: 0 0 .25rem; }
+h1, h2 { line-height: 1.2; letter-spacing: -.035em; }
+h1 { font-size: clamp(2rem, 5vw, 3rem); margin: .2rem 0 .45rem; }
+h2 { font-size: 1.35rem; }
+.subtitle { margin: 0; }
+.filters, .panel, .job-card { background: var(--paper); border: 1px solid var(--line); border-radius: 1rem; }
+.filters { display: flex; align-items: end; flex-wrap: wrap; gap: .8rem; padding: 1rem; margin-bottom: 1.5rem; }
+.filters > div { flex: 1 1 145px; }
+.filters .text-link { padding: .65rem 0; }
+label { display: block; font-weight: 650; margin-bottom: .3rem; }
+input:not([type=hidden]), select, textarea { width: 100%; padding: .6rem .7rem; border: 1px solid #adbfbd; border-radius: .55rem; background: white; color: var(--ink); }
+.job-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 1rem; }
+.job-card, .panel { padding: 1.4rem; }
+.job-card h2 { margin: .8rem 0 .4rem; overflow-wrap: anywhere; }
+.job-card h2 a { color: var(--ink); text-decoration: none; }
+.job-card h2 a:hover { text-decoration: underline; }
+.meta { margin: .3rem 0; }
+.text-link { font-weight: 650; }
+.status { display: inline-block; border-radius: 2rem; padding: .2rem .7rem; font-size: .8rem; font-weight: 700; background: #dcefeb; color: #15574e; }
+.status-planned { background: #e4e9fa; color: #364d88; }
+.status-printing { background: #fff0d6; color: #784b0d; }
+.status-done { background: #dcefdc; color: #275b2c; }
+.status-rejected { background: #f8e2e1; color: #853d39; }
+.panel { max-width: 720px; margin: 0 auto; }
+.auth-panel { max-width: 480px; }
+.panel form p, .auth-panel form p { margin: 1rem 0; }
+.helptext, .helptext ul { color: var(--muted); font-size: .87rem; }
+.errorlist { color: #92372c; }
+dt { font-weight: 700; margin-top: .75rem; }
+dd { margin: .1rem 0; overflow-wrap: anywhere; }
+.button-danger { background: #913c34; }
+.notice { padding: .8rem 1rem; border-radius: .6rem; background: #dcefeb; margin-bottom: 1rem; }
+@media (max-width: 600px) {
+  .topbar-inner, .container { padding-left: 1rem; padding-right: 1rem; }
+  .topbar-inner { flex-wrap: wrap; padding-top: .6rem; padding-bottom: .6rem; }
+  .container { padding-top: 1.5rem; }
+  .page-heading { align-items: start; }
+  .filters { align-items: stretch; }
+  .filters > div { flex-basis: 100%; }
+}
