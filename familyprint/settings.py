@@ -4,7 +4,12 @@ from pathlib import Path
 BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY", "local-development-only-change-before-deployment")
 DEBUG = os.environ.get("DJANGO_DEBUG", "0") == "1"
-ALLOWED_HOSTS = os.environ.get("DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1,[::1],testserver").split(",")
+ALLOWED_HOSTS = [host.strip() for host in os.environ.get(
+    "DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1,[::1],testserver"
+).split(",") if host.strip()]
+if os.environ.get("WEB_HOST"):
+    ALLOWED_HOSTS.append(os.environ["WEB_HOST"].strip())
+CSRF_TRUSTED_ORIGINS = [os.environ["WEB_ORIGIN"]] if os.environ.get("WEB_ORIGIN") else []
 FAMILY_CODE = os.environ.get("FAMILY_CODE", "")
 
 INSTALLED_APPS = [

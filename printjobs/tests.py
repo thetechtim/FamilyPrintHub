@@ -116,6 +116,15 @@ class FamilyWorkflowTests(TestCase):
         self.assertContains(response, "Schale")
         self.assertNotContains(response, "Stifthalter")
 
+    def test_dashboard_counts_all_requests_when_filtered(self):
+        self.client.force_login(self.member)
+        response = self.client.get(reverse("printjobs:list"), {"q": "Stift"})
+        metrics = {str(item["value"]): item["count"] for item in response.context["metrics"]}
+        self.assertEqual(metrics[""], 2)
+        self.assertEqual(metrics["new"], 2)
+        self.assertEqual(metrics["printing"], 0)
+        self.assertEqual(len(response.context["jobs"]), 1)
+
     def test_makerworld_host_detection(self):
         self.assertTrue(self.job.is_makerworld)
         self.assertFalse(self.other_job.is_makerworld)

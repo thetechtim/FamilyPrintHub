@@ -1,6 +1,7 @@
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied
+from django.db.models import Count
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_POST
 
@@ -16,6 +17,13 @@ def can_edit(user, job):
 @login_required
 def job_list(request):
     jobs = PrintJob.objects.select_related("requester")
+    counts = dict(PrintJob.objects.values("status").annotate(total=Count("id")).values_list("status", "total"))
+    metrics = [
+        {"value": "", "label": "Alle Wünsche", "count": sum(counts.values())},
+        {"value": PrintJob.Status.NEW, "label": "Neu", "count": counts.get(PrintJob.Status.NEW, 0)},
+        {"value": PrintJob.Status.PRINTING, "label": "Im Druck", "count": counts.get(PrintJob.Status.PRINTING, 0)},
+        {"value": PrintJob.Status.DONE, "label": "Fertig", "count": counts.get(PrintJob.Status.DONE, 0)},
+    ]
     form = FilterForm(request.GET or None)
     if form.is_valid():
         if form.cleaned_data["q"]:
@@ -24,7 +32,10 @@ def job_list(request):
             jobs = jobs.filter(status=form.cleaned_data["status"])
         if form.cleaned_data["requester"]:
             jobs = jobs.filter(requester=form.cleaned_data["requester"])
-    return render(request, "printjobs/list.html", {"jobs": jobs, "filter_form": form})
+    return render(request, "printjobs/list.html", {
+        "jobs": jobs, "filter_form": form, "metrics": metrics,
+        "selected_status": request.GET.get("status", ""), "filtered": bool(request.GET),
+    })
 
 
 @login_required

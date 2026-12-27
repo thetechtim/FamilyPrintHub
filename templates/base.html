@@ -7,6 +7,7 @@
   <link rel="stylesheet" href="{% static 'app.css' %}">
 </head>
 <body>
+  <a class="skip-link" href="#main">Zum Inhalt</a>
   <header class="topbar">
     <div class="topbar-inner">
     <a class="brand" href="{% url 'printjobs:list' %}">
@@ -14,15 +15,24 @@
       <span>FamilyPrintHub</span>
     </a>
     {% if user.is_authenticated %}
-      <div class="account-nav"><span class="account-name">{{ user.username }}</span>
+      <nav class="main-nav" aria-label="Hauptnavigation">
+        <a class="nav-link" href="{% url 'printjobs:list' %}">Wunschliste</a>
+      </nav>
+      <div class="account-nav"><span class="account-name"><span class="avatar">{{ user.username|slice:":1"|upper }}</span>{{ user.username }}</span>
       {% if user.is_staff %}<a href="{% url 'admin:index' %}">Verwaltung</a>{% endif %}
       <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="button-quiet">Abmelden</button></form></div>
+    {% else %}
+      <nav class="account-nav" aria-label="Konto">
+        <a class="nav-link" href="{% url 'login' %}">Anmelden</a>
+        <a class="button button-small" href="{% url 'register' %}">Registrieren</a>
+      </nav>
     {% endif %}
     </div>
   </header>
-  <main class="container">
+  <main class="container" id="main">
     {% if messages %}{% for message in messages %}<div class="notice" role="status">{{ message }}</div>{% endfor %}{% endif %}
     {% block content %}{% endblock %}
   </main>
+  <footer class="site-footer"><span>FamilyPrintHub</span><span>Die gemeinsame 3D-Druckwerkstatt</span></footer>
 </body>
 </html>
