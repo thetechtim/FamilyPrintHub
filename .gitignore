@@ -11,3 +11,5 @@ staticfiles/
 data/
 backup.sqlite3
 .DS_Store
+build/
+dist/

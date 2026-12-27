@@ -2,6 +2,31 @@
 
 Eine lokale, deutschsprachige Wunschliste für 3D-Drucke. Familienmitglieder können Wünsche eintragen und die gemeinsame Liste ansehen. Druckverantwortliche pflegen den Status. MakerWorld-Links öffnen die Modellseite in einem neuen Tab.
 
+## Windows-Installer
+
+Die gebaute Ausgabe liegt unter `dist/windows`.
+
+1. **FamilyPrintHub-Installer.exe** auf dem Server-PC starten. „Server.exe mitinstallieren“ aktiviert lassen.
+2. In der Server-App beim ersten Start einen Administrator und ein Passwort eintragen. Port und lokale Erreichbarkeit können ausgewählt werden.
+3. „Server starten“ wählen. Das Serverfenster während des Betriebs geöffnet lassen. Es zeigt die lokale Adresse, bei aktiviertem Netzwerkbetrieb die verfügbaren Netzwerkadressen und den Familiencode.
+4. Auf weiteren Windows-PCs denselben Installer starten und „Server.exe mitinstallieren“ abwählen. Im Client die angezeigte Serveradresse eingeben und die App im Browser öffnen.
+5. Familienmitglieder registrieren sich mit dem Familiencode.
+
+Der Installer legt Einträge im Windows-Startmenü an. Python und Docker werden auf den Zielrechnern nicht benötigt. Der Client verwendet den Standardbrowser für die Oberfläche. Die Ausgabe ist für Windows x64 gebaut. Der optionale Netzwerkbetrieb ist für das lokale Netz vorgesehen.
+
+Die Windows-Daten liegen unter `%LOCALAPPDATA%\FamilyPrintHub`. Eine erneute Installation ersetzt die Programme und behält diese Daten bei. Vor einem Update laufende FamilyPrintHub-Programme schließen.
+
+### Windows-Ausgabe neu bauen
+
+Auf einem Windows-x64-Rechner mit Python eine virtuelle Umgebung unter `.venv` erstellen. Danach aus dem Projektordner ausführen.
+
+```powershell
+py -3.13 -m venv .venv
+.\windows_app\build.ps1
+```
+
+Der Build erstellt `Server.exe`, `FamilyPrintHub.exe` und den eigenständigen `FamilyPrintHub-Installer.exe` in `dist/windows`. Die gebauten Programme werden von Git ignoriert.
+
 ## Einfache Installation
 
 Ihr benötigt einen laufenden Docker-Dienst mit Docker Compose. Falls Docker fehlt, folgt zuerst der [Docker-Anleitung](https://docs.docker.com/get-docker/). Python muss auf dem Rechner nicht installiert sein.
