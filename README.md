@@ -2,6 +2,8 @@
 
 Eine deutschsprachige Web-App für gemeinsame 3D-Druckwünsche. Alle Mitglieder nutzen die Oberfläche im Browser. MakerWorld-Links führen zur jeweiligen Modellseite.
 
+Docker Compose startet Nginx als öffentlichen Web-Einstieg und Django als internen Anwendungsdienst. Konten, Sitzungen und Druckwünsche bleiben in der SQLite-Datenbank im Volume erhalten. Nginx leitet auch Formulare und statische Dateien an die Anwendung weiter.
+
 ## Einfach mit Docker hosten
 
 Voraussetzung ist Docker mit Compose auf dem Host. Falls Docker fehlt, hilft die [Docker-Anleitung](https://docs.docker.com/get-docker/). Auf den Geräten der Familienmitglieder genügt ein Browser.
@@ -12,7 +14,9 @@ Voraussetzung ist Docker mit Compose auf dem Host. Falls Docker fehlt, hilft die
 4. Das Administratorkonto nach den Anweisungen anlegen.
 5. Die angezeigte Webadresse und den Familiencode an die Mitglieder weitergeben.
 
-Der Installer erstellt die lokale Konfiguration, startet den Container und wartet auf die Datenbankmigration. Bei erneutem Start bleiben vorhandene Einstellungen und Daten erhalten.
+Der Installer erstellt die lokale Konfiguration, startet Nginx und die Anwendung und wartet auf die Datenbankmigration. Bei erneutem Start bleiben vorhandene Einstellungen und Daten erhalten.
+
+Für eine bestehende Compose-Installation genügt nach dem Aktualisieren der Projektdateien `docker compose up --build -d --wait`. Das vorhandene Volume `family_data` wird weiterverwendet.
 
 ## Adresse und Betrieb
 
@@ -29,7 +33,15 @@ Die Datei `.env` enthält die Einstellungen. Nach Änderungen den Installer erne
 
 Im Heimnetz lautet die Adresse beispielsweise `http://192.168.1.20:8000`. Bei Hosting mit eigener Domain `WEB_HOST` auf die Domain und `WEB_ORIGIN` auf die vollständige HTTPS-Adresse setzen. Die Einrichtung der Domain und der HTTPS-Bereitstellung erfolgt beim Hosting-Anbieter.
 
-Den Dienst mit `docker compose ps` ansehen, mit `docker compose logs -f web` die Ausgabe verfolgen und mit `docker compose stop` anhalten. `docker compose up -d` startet ihn erneut.
+Den Dienst mit `docker compose ps` ansehen, mit `docker compose logs -f nginx web` die Ausgabe verfolgen und mit `docker compose stop` anhalten. `docker compose up -d` startet ihn erneut.
+
+## Vorhandenen Nginx-Server verwenden
+
+Der mitgelieferte Nginx funktioniert direkt mit Docker Compose. Für einen bereits vorhandenen Nginx auf demselben Host kann `WEB_BIND_ADDRESS=127.0.0.1` in `.env` gesetzt werden. Der bestehende Nginx leitet die Webadresse dann an `http://127.0.0.1:8000` weiter. Bei geändertem `WEB_PORT` den Port entsprechend anpassen.
+
+`nginx/host-example.conf` enthält ein Beispiel für diese Weiterleitung. Den Beispieldomainnamen durch die eigene Domain ersetzen und `WEB_HOST` auf denselben Namen setzen. Für eine vorhandene HTTPS-Bereitstellung `WEB_ORIGIN` auf die vollständige Adresse setzen, etwa `https://druck.example.org`. Die HTTPS-Bereitstellung und die Domain werden am vorhandenen Webserver eingerichtet.
+
+Die Anwendung verwendet relative Pfade ab `/`. Die Weiterleitung sollte deshalb die gesamte Domain oder eine eigene Subdomain bedienen.
 
 ## Manuell starten
 
