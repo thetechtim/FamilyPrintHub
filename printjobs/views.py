@@ -4,7 +4,7 @@ from django.db.models import Count, Q
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_POST
 
-from accounts.roles import can_manage_prints
+from accounts.roles import can_change_print_status, can_manage_prints
 from accounts.access import family_access_required, has_family_access
 from .forms import FilterForm, PrintJobForm, StatusForm
 from .models import PrintJob
@@ -47,7 +47,7 @@ def job_list(request):
 @family_access_required
 def job_detail(request, pk):
     job = get_object_or_404(PrintJob.objects.select_related("requester"), pk=pk)
-    manager = can_manage_prints(request.user)
+    manager = can_change_print_status(request.user)
     return render(request, "printjobs/detail.html", {
         "job": job, "can_edit": can_edit(request, job),
         "status_form": StatusForm(job=job) if manager else None,
@@ -93,7 +93,7 @@ def job_delete(request, pk):
 @family_access_required
 @require_POST
 def job_status(request, pk):
-    if not can_manage_prints(request.user):
+    if not can_change_print_status(request.user):
         raise PermissionDenied
     job = get_object_or_404(PrintJob, pk=pk)
     form = StatusForm(request.POST, job=job)

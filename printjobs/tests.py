@@ -106,16 +106,21 @@ class FamilyWorkflowTests(TestCase):
         self.assertEqual(self.client.post(reverse("printjobs:delete", args=[self.other_job.pk])).status_code, 403)
         self.assertEqual(self.client.post(reverse("printjobs:delete", args=[self.job.pk])).status_code, 302)
 
-    def test_admin_and_manager_status_transitions(self):
+    def test_only_admin_can_change_status(self):
         url = reverse("printjobs:status", args=[self.job.pk])
         self.client.force_login(self.manager)
         self.assertEqual(self.client.get(url).status_code, 405)
+        detail = self.client.get(reverse("printjobs:detail", args=[self.job.pk]))
+        self.assertNotContains(detail, "Status speichern")
+        self.assertEqual(self.client.post(url, {"status": "planned"}).status_code, 403)
+        self.job.refresh_from_db()
+        self.assertEqual(self.job.status, PrintJob.Status.NEW)
+        self.client.force_login(self.admin)
         self.assertEqual(self.client.post(url, {"status": "done"}).status_code, 400)
         for status in ["planned", "printing", "done", "new", "rejected", "new"]:
             self.assertEqual(self.client.post(url, {"status": status}).status_code, 302)
             self.job.refresh_from_db()
             self.assertEqual(self.job.status, status)
-        self.client.force_login(self.admin)
         self.assertEqual(self.client.post(url, {"status": "planned"}).status_code, 302)
 
     def test_search_filters_and_dashboard_counts(self):
