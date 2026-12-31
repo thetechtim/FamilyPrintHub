@@ -17,7 +17,9 @@ class PrintJob(models.Model):
     quantity = models.PositiveIntegerField("Stückzahl", default=1)
     color = models.CharField("Wunschfarbe", max_length=100, blank=True)
     notes = models.TextField("Notiz", blank=True)
-    requester = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="printjobs", verbose_name="Antragsteller")
+    requester = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="printjobs",
+                                  verbose_name="Antragsteller", null=True, blank=True)
+    requester_label = models.CharField("Name (optional)", max_length=150, blank=True)
     created_at = models.DateTimeField("Erstellt am", auto_now_add=True)
     status = models.CharField("Druckstatus", max_length=12, choices=Status.choices, default=Status.NEW)
 
@@ -28,6 +30,10 @@ class PrintJob(models.Model):
 
     def __str__(self):
         return self.title
+
+    @property
+    def requester_display(self):
+        return self.requester_label or (self.requester.username if self.requester_id else "Familienmitglied")
 
     @property
     def is_makerworld(self):

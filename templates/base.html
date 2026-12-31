@@ -14,17 +14,22 @@
       <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3 35 11.5v17L20 37 5 28.5v-17z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="m5 11.5 15 9 15-9M20 20.5V37" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/></svg>
       <span>FamilyPrintHub</span>
     </a>
-    {% if user.is_authenticated %}
+    {% if app_access %}
       <nav class="main-nav" aria-label="Hauptnavigation">
         <a class="nav-link" href="{% url 'printjobs:list' %}">Wunschliste</a>
       </nav>
-      <div class="account-nav"><span class="account-name"><span class="avatar">{{ user.username|slice:":1"|upper }}</span>{{ user.username }}</span>
-      {% if user.is_staff %}<a href="{% url 'admin:index' %}">Verwaltung</a>{% endif %}
+      <div class="account-nav">
+      {% if user.is_authenticated %}
+        <span class="account-name"><span class="avatar">{{ user.username|slice:":1"|upper }}</span>{{ user.username }}</span>
+        {% if user.is_staff %}<a href="{% url 'admin:index' %}">Verwaltung</a>{% endif %}
+      {% else %}
+        <span class="account-name">Familienzugang</span>
+        <a href="{% url 'admin_login' %}">Admin</a>
+      {% endif %}
       <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="button-quiet">Abmelden</button></form></div>
     {% else %}
       <nav class="account-nav" aria-label="Konto">
-        <a class="nav-link" href="{% url 'login' %}">Anmelden</a>
-        <a class="button button-small" href="{% url 'register' %}">Registrieren</a>
+        <a class="nav-link" href="{% url 'admin_login' %}">Admin</a>
       </nav>
     {% endif %}
     </div>

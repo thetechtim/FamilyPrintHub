@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}Admin-Anmeldung · FamilyPrintHub{% endblock %}
+{% block content %}
+<section class="panel auth-panel">
+  <p class="eyebrow">Verwaltung</p>
+  <h1>Admin-Anmeldung</h1>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+    <button>Anmelden</button>
+  </form>
+  <p><a href="{% url 'login' %}">Zum Familienzugang</a></p>
+</section>
+{% endblock %}

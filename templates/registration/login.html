@@ -1,8 +1,0 @@
-{% extends 'base.html' %}
-{% block title %}Anmelden · FamilyPrintHub{% endblock %}
-{% block content %}
-<section class="panel auth-panel"><p class="eyebrow">Familienwerkstatt</p><h1>Anmelden</h1>
-<form method="post">{% csrf_token %}{{ form.as_p }}{% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}<button>Anmelden</button></form>
-<p>Noch kein Konto? <a href="{% url 'register' %}">Registrieren</a></p>
-</section>
-{% endblock %}

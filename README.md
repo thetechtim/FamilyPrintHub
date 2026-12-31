@@ -2,7 +2,7 @@
 
 Eine deutschsprachige Web-App für gemeinsame 3D-Druckwünsche. Alle Mitglieder nutzen die Oberfläche im Browser. MakerWorld-Links führen zur jeweiligen Modellseite.
 
-Docker Compose startet Nginx als öffentlichen Web-Einstieg und Django als internen Anwendungsdienst. Konten, Sitzungen und Druckwünsche bleiben in der SQLite-Datenbank im Volume erhalten. Nginx leitet auch Formulare und statische Dateien an die Anwendung weiter.
+Docker Compose startet Nginx als öffentlichen Web-Einstieg und Django als internen Anwendungsdienst. Admin-Konten, Sitzungen und Druckwünsche bleiben in der SQLite-Datenbank im Volume erhalten. Nginx leitet auch Formulare und statische Dateien an die Anwendung weiter.
 
 ## Einfach mit Docker hosten
 
@@ -12,7 +12,7 @@ Voraussetzung ist Docker mit Compose auf dem Host. Falls Docker fehlt, hilft die
 2. Unter Windows `install.cmd` doppelt anklicken. Unter Linux im Projektordner `bash install.sh` ausführen.
 3. Den Namen oder die IP des Hosts eingeben, unter der die App erreichbar sein soll. Für einen Test nur auf diesem Rechner genügt die Eingabetaste.
 4. Das Administratorkonto nach den Anweisungen anlegen.
-5. Die angezeigte Webadresse und den Familiencode an die Mitglieder weitergeben.
+5. Die angezeigte Webadresse und den Familiencode an die Mitglieder weitergeben. Mitglieder geben nur den Familiencode ein.
 
 Der Installer erstellt die lokale Konfiguration, startet Nginx und die Anwendung und wartet auf die Datenbankmigration. Bei erneutem Start bleiben vorhandene Einstellungen und Daten erhalten.
 
@@ -54,9 +54,11 @@ docker compose exec web python manage.py setup_admin
 
 ## Bedienung
 
-- Angemeldete Mitglieder sehen die Wunschliste und können Wünsche mit Titel, Stückzahl, Farbe, Notiz und optionalem Modelllink anlegen.
-- Eigene Wünsche können im Status „Neu“ bearbeitet und gelöscht werden.
-- Druckverantwortliche ändern den Status. Die Gruppe **Druckverantwortliche** wird beim Start angelegt und kann unter `/admin/` den Benutzerkonten zugewiesen werden. Superuser können ebenfalls den Status ändern.
+- Familienmitglieder öffnen die Webadresse und geben den Familiencode ein. Persönliche Konten und Passwörter sind dafür nicht erforderlich.
+- Ein Wunsch enthält Titel, Stückzahl, Farbe, Notiz und einen optionalen Modelllink. Ein Name kann freiwillig ergänzt werden.
+- Über den gemeinsamen Familienzugang können alle Wünsche im Status „Neu“ bearbeitet und gelöscht werden.
+- Admins melden sich über **Admin** oder `/admin-anmelden/` mit ihrem Konto an und ändern den Druckstatus. Staff-Konten in der Gruppe **Druckverantwortliche** können ebenfalls den Status ändern. Die Kontoverwaltung liegt unter `/admin/`.
+- Bei einer bestehenden Installation bleiben bisherige Konten und Wünsche erhalten. Frühere Antragstellernamen werden weiterhin angezeigt.
 - Die übliche Folge lautet Neu → Geplant → Im Druck → Fertig. Ablehnen und Zurücksetzen auf Neu sind ebenfalls möglich.
 - Drucke werden in Bambu Studio oder Bambu Handy gestartet. Die App steuert keinen Drucker.
 

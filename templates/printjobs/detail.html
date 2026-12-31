@@ -7,7 +7,7 @@
 <h1>{{ job.title }}</h1>
 <dl>
   <dt>Status</dt><dd>{{ job.get_status_display }}</dd>
-  <dt>Antragsteller</dt><dd>{{ job.requester.username }}</dd>
+  <dt>Antragsteller</dt><dd>{{ job.requester_display }}</dd>
   <dt>Erstellt am</dt><dd>{{ job.created_at|date:'d.m.Y H:i' }}</dd>
   <dt>Stückzahl</dt><dd>{{ job.quantity }}</dd>
   {% if job.color %}<dt>Wunschfarbe</dt><dd>{{ job.color }}</dd>{% endif %}

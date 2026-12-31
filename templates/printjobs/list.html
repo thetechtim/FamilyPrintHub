@@ -45,7 +45,7 @@
       <p class="meta">{{ job.quantity }} Stück{% if job.color %} · {{ job.color }}{% endif %}</p>
       {% if job.model_url %}<a class="text-link model-link" href="{{ job.model_url }}" target="_blank" rel="noopener noreferrer">{% if job.is_makerworld %}MakerWorld öffnen{% else %}Modell öffnen{% endif %} ↗</a>{% endif %}
       <div class="card-footer">
-        <span class="requester"><span class="avatar">{{ job.requester.username|slice:":1"|upper }}</span>{{ job.requester.username }}</span>
+        <span class="requester"><span class="avatar">{{ job.requester_display|slice:":1"|upper }}</span>{{ job.requester_display }}</span>
         <a class="detail-link" href="{% url 'printjobs:detail' job.pk %}" aria-label="Details zu {{ job.title }}">Details <span aria-hidden="true">→</span></a>
       </div>
     </article>

@@ -1,5 +1,4 @@
 from django import forms
-from django.contrib.auth import get_user_model
 from django.core.validators import URLValidator
 
 from .models import PrintJob
@@ -13,18 +12,14 @@ class PrintJobForm(forms.ModelForm):
 
     class Meta:
         model = PrintJob
-        fields = ["title", "model_url", "quantity", "color", "notes"]
+        fields = ["title", "model_url", "quantity", "color", "notes", "requester_label"]
         widgets = {"notes": forms.Textarea(attrs={"rows": 4})}
 
 
 class FilterForm(forms.Form):
     q = forms.CharField(label="Titel suchen", required=False)
     status = forms.ChoiceField(label="Status", required=False, choices=[("", "Alle Status")] + list(PrintJob.Status.choices))
-    requester = forms.ModelChoiceField(label="Antragsteller", required=False, queryset=get_user_model().objects.none(), empty_label="Alle Mitglieder")
-
-    def __init__(self, *args, **kwargs):
-        super().__init__(*args, **kwargs)
-        self.fields["requester"].queryset = get_user_model().objects.filter(printjobs__isnull=False).distinct().order_by("username")
+    requester = forms.CharField(label="Name suchen", required=False)
 
 
 class StatusForm(forms.Form):

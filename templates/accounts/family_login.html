@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}Familienzugang · FamilyPrintHub{% endblock %}
+{% block content %}
+<section class="panel auth-panel">
+  <p class="eyebrow">Familienwerkstatt</p>
+  <h1>Familienzugang</h1>
+  <p class="subtitle">Mit eurem Familiencode öffnet ihr die gemeinsame Wunschliste.</p>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+    <button>Wunschliste öffnen</button>
+  </form>
+</section>
+{% endblock %}
