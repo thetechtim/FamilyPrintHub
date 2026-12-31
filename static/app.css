@@ -49,6 +49,9 @@ button:hover, .button:hover { background: var(--accent-dark); color: white; }
 .hero-copy > p:not(.eyebrow) { color: #d8ede1; margin: 0 0 1.2rem; max-width: 33rem; }
 .button-light { background: #e1f3df; color: #173d30; }
 .button-light:hover { background: white; color: #173d30; }
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; }
+.button-outline { border: 1px solid #b5dac8; color: white; background: transparent; }
+.button-outline:hover { background: #ffffff20; }
 .hero-art { position: absolute; right: 0; top: 0; bottom: 0; width: 40%; display: flex; align-items: center; mask-image: linear-gradient(to right, transparent, black 13%); }
 .hero-art svg { width: 100%; height: 100%; }
 h1, h2, h3 { line-height: 1.2; letter-spacing: -.035em; }

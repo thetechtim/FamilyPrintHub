@@ -6,7 +6,10 @@
     <p class="eyebrow">Familienwerkstatt</p>
     <h1>Druckwünsche</h1>
     <p>Ideen sammeln, gemeinsam planen und den nächsten 3D-Druck im Blick behalten.</p>
-    <a class="button button-light" href="{% url 'printjobs:create' %}"><span aria-hidden="true">＋</span> Neuer Druckwunsch</a>
+    <div class="hero-actions">
+      <a class="button button-light" href="{% url 'printjobs:create' %}"><span aria-hidden="true">＋</span> Neuer Druckwunsch</a>
+      <a class="button button-outline" href="https://makerworld.com/en/search/models" target="_blank" rel="noopener noreferrer">MakerWorld durchsuchen ↗</a>
+    </div>
   </div>
   <div class="hero-art" aria-hidden="true">{% include 'partials/printer.html' %}</div>
 </section>

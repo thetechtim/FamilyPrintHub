@@ -50,6 +50,7 @@ class FamilyWorkflowTests(TestCase):
         self.assertContains(response, "Stifthalter")
         self.assertContains(response, "Schale")
         self.assertContains(response, "MakerWorld öffnen")
+        self.assertContains(response, 'href="https://makerworld.com/en/search/models"')
         self.assertEqual(get_user_model().objects.count(), users_before)
         self.assertNotIn("_auth_user_id", self.client.session)
         self.assertRedirects(self.client.post(reverse("logout")), reverse("login"))
