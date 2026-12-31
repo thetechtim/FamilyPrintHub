@@ -103,6 +103,8 @@ dt { font-weight: 700; margin-top: .75rem; }
 dd { margin: .1rem 0; overflow-wrap: anywhere; }
 .button-danger { background: #913c34; }
 .notice { padding: .8rem 1rem; border-radius: .6rem; background: #dcefeb; margin-bottom: 1rem; }
+.community-notice { padding: 1.2rem 1.4rem; margin-top: 1.2rem; border: 1px solid var(--line); border-radius: 1rem; background: #eaf5ec; overflow-wrap: anywhere; }
+.community-notice h2 { font-size: 1.25rem; margin: 0 0 .5rem; }
 .site-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem; padding-top: 1rem; padding-bottom: 1rem; }
 @media (max-width: 850px) {
   .job-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }

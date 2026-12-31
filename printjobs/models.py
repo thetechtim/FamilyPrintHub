@@ -4,6 +4,15 @@ from django.conf import settings
 from django.db import models
 
 
+class CommunityNotice(models.Model):
+    message = models.TextField("Information für Familienmitglieder", max_length=2000, blank=True)
+    updated_at = models.DateTimeField("Zuletzt geändert", auto_now=True)
+
+    class Meta:
+        verbose_name = "Familienhinweis"
+        verbose_name_plural = "Familienhinweise"
+
+
 class PrintJob(models.Model):
     class Status(models.TextChoices):
         NEW = "new", "Neu"

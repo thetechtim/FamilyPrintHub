@@ -4,7 +4,7 @@ from django.test import TestCase, override_settings
 from django.urls import reverse
 
 from accounts.roles import PRINT_MANAGER_GROUP
-from .models import PrintJob
+from .models import CommunityNotice, PrintJob
 
 
 @override_settings(FAMILY_CODE="familientest", PASSWORD_HASHERS=["django.contrib.auth.hashers.MD5PasswordHasher"])
@@ -23,6 +23,24 @@ class FamilyWorkflowTests(TestCase):
     def enter_family(self):
         response = self.client.post(reverse("login"), {"family_code": "familientest"})
         self.assertRedirects(response, reverse("printjobs:list"))
+
+    def test_community_notice_is_editable_only_by_admin(self):
+        url = reverse("printjobs:notice_edit")
+        self.enter_family()
+        self.assertEqual(self.client.post(url, {"message": "Hallo"}).status_code, 403)
+        self.assertNotContains(self.client.get(reverse("printjobs:list")), "Information für die Familie bearbeiten")
+        self.client.force_login(self.manager)
+        self.assertEqual(self.client.post(url, {"message": "Hallo"}).status_code, 403)
+        self.client.force_login(self.admin)
+        self.assertContains(self.client.get(reverse("printjobs:list")), "Information für die Familie bearbeiten")
+        self.assertRedirects(self.client.post(url, {"message": "Druckpause am Sonntag"}), reverse("printjobs:list"))
+        self.assertEqual(CommunityNotice.objects.count(), 1)
+        self.client.logout()
+        self.enter_family()
+        self.assertContains(self.client.get(reverse("printjobs:list")), "Druckpause am Sonntag")
+        self.client.force_login(self.admin)
+        self.client.post(url, {"message": ""})
+        self.assertNotContains(self.client.get(reverse("printjobs:list")), "Druckpause am Sonntag")
 
     def test_family_code_opens_list_without_creating_account(self):
         self.assertEqual(self.client.get(reverse("printjobs:list")).status_code, 302)

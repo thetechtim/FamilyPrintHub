@@ -110,6 +110,7 @@ docker compose exec web python manage.py setup_admin
 - Ein Wunsch enthält Titel, Stückzahl, Farbe, Notiz und einen optionalen Modelllink. Ein Name kann freiwillig ergänzt werden.
 - Über den gemeinsamen Familienzugang können alle Wünsche im Status „Neu“ bearbeitet und gelöscht werden.
 - Nur Administratoren mit einem Django-Superuser-Konto können den Druckstatus ändern. Die Anmeldung erfolgt über **Admin** oder `/admin-anmelden/`. Die Kontoverwaltung liegt unter `/admin/`.
+- Angemeldete Administratoren können in der Wunschliste über **Information für die Familie bearbeiten** einen Hinweis für alle Familienmitglieder veröffentlichen. Ein leeres Feld blendet den Hinweis aus.
 - Bei einer bestehenden Installation bleiben bisherige Konten und Wünsche erhalten. Frühere Antragstellernamen werden weiterhin angezeigt.
 - Die übliche Folge lautet Neu → Geplant → Im Druck → Fertig. Ablehnen und Zurücksetzen auf Neu sind ebenfalls möglich.
 - Drucke werden in Bambu Studio oder Bambu Handy gestartet. Die App steuert keinen Drucker.

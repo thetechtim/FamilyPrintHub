@@ -6,8 +6,8 @@ from django.views.decorators.http import require_POST
 
 from accounts.roles import can_change_print_status, can_manage_prints
 from accounts.access import family_access_required, has_family_access
-from .forms import FilterForm, PrintJobForm, StatusForm
-from .models import PrintJob
+from .forms import CommunityNoticeForm, FilterForm, PrintJobForm, StatusForm
+from .models import CommunityNotice, PrintJob
 
 
 def can_edit(request, job):
@@ -40,8 +40,24 @@ def job_list(request):
             ))
     return render(request, "printjobs/list.html", {
         "jobs": jobs, "filter_form": form, "metrics": metrics,
+        "community_notice": CommunityNotice.objects.filter(pk=1).first(),
         "selected_status": request.GET.get("status", ""), "filtered": bool(request.GET),
     })
+
+
+@family_access_required
+def edit_community_notice(request):
+    if not (request.user.is_authenticated and request.user.is_superuser):
+        raise PermissionDenied
+    notice = CommunityNotice.objects.filter(pk=1).first() or CommunityNotice()
+    form = CommunityNoticeForm(request.POST if request.method == "POST" else None, instance=notice)
+    if request.method == "POST" and form.is_valid():
+        notice = form.save(commit=False)
+        notice.pk = 1
+        notice.save()
+        messages.success(request, "Information wurde gespeichert.")
+        return redirect("printjobs:list")
+    return render(request, "printjobs/form.html", {"form": form, "heading": "Information für die Familie"})
 
 
 @family_access_required

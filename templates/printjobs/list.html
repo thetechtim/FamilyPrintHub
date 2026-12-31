@@ -11,6 +11,16 @@
   <div class="hero-art" aria-hidden="true">{% include 'partials/printer.html' %}</div>
 </section>
 
+{% if community_notice.message %}
+<section class="community-notice" aria-labelledby="community-notice-heading">
+  <h2 id="community-notice-heading">Information für die Familie</h2>
+  <div>{{ community_notice.message|linebreaksbr }}</div>
+</section>
+{% endif %}
+{% if user.is_superuser %}
+<p><a class="text-link" href="{% url 'printjobs:notice_edit' %}">Information für die Familie bearbeiten</a></p>
+{% endif %}
+
 <nav class="metrics" aria-label="Wünsche nach Status filtern">
   {% for metric in metrics %}
     <a class="metric {% if selected_status == metric.value %}metric-active{% endif %}"

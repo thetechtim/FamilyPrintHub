@@ -1,7 +1,15 @@
 from django import forms
 from django.core.validators import URLValidator
 
-from .models import PrintJob
+from .models import CommunityNotice, PrintJob
+
+
+class CommunityNoticeForm(forms.ModelForm):
+    class Meta:
+        model = CommunityNotice
+        fields = ["message"]
+        widgets = {"message": forms.Textarea(attrs={"rows": 6})}
+        help_texts = {"message": "Dieser Text erscheint für alle in der Wunschliste. Leer lassen, um ihn auszublenden."}
 
 
 class PrintJobForm(forms.ModelForm):
