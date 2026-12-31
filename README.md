@@ -20,21 +20,21 @@ Voraussetzung ist Docker mit Compose auf dem Host. Falls Docker fehlt, hilft die
 4. Das Administratorkonto nach den Anweisungen anlegen.
 5. Die angezeigte Webadresse und den Familiencode an die Mitglieder weitergeben. Mitglieder geben nur den Familiencode ein.
 
-Danach ist die Familienanmeldung unter [http://localhost:8000/anmelden/](http://localhost:8000/anmelden/) erreichbar. Für die separate Admin-Anmeldung gibt es [http://localhost:8000/admin-anmelden/](http://localhost:8000/admin-anmelden/). Die Verwaltung befindet sich unter [http://localhost:8000/admin/](http://localhost:8000/admin/). Bei einer anderen Webadresse entsprechend den Host und Port ersetzen.
+Danach ist die Familienanmeldung unter [http://localhost:18473/anmelden/](http://localhost:18473/anmelden/) erreichbar. Für die separate Admin-Anmeldung gibt es [http://localhost:18473/admin-anmelden/](http://localhost:18473/admin-anmelden/). Die Verwaltung befindet sich unter [http://localhost:18473/admin/](http://localhost:18473/admin/). Bei einer anderen Webadresse entsprechend den Host und Port ersetzen.
 
 Der Installer erstellt die lokale Konfiguration, startet Nginx und die Anwendung und wartet auf die Datenbankmigration. Bei erneutem Start bleiben vorhandene Einstellungen und Daten erhalten.
 
 Für eine bestehende Compose-Installation genügt nach dem Aktualisieren der Projektdateien `docker compose up --build -d --wait`. Das vorhandene Volume `family_data` wird weiterverwendet.
 
-### Port 8000 ist bereits belegt
+### Web-Port ändern
 
-In der Datei `.env` im Projektordner `WEB_PORT=8001` eintragen. Falls der Eintrag schon vorhanden ist, seinen Wert ändern. Anschließend erneut starten.
+Standardmäßig verwendet die App den Web-Port `18473`. Der Installer fragt bei jedem Start, ob der Port geändert werden soll. Vorhandene Einstellungen bleiben ohne Bestätigung erhalten. Ist der Port belegt, in `.env` bei `WEB_PORT` einen freien Port eintragen und erneut starten.
 
 ```sh
 docker compose up -d --wait
 ```
 
-Die Anwendung ist dann unter [http://localhost:8001](http://localhost:8001) erreichbar. Falls auch dieser Port belegt ist, einen anderen freien Port wählen. Die Datenbank bleibt erhalten. Bei einer Neuinstallation fragen die Installer nach dem Web-Port.
+Die Anwendung ist anschließend unter dem eingestellten Port erreichbar, beispielsweise [http://localhost:18473](http://localhost:18473). Die Datenbank bleibt erhalten.
 
 ## Familiencode und Admin-Konto
 
@@ -69,19 +69,19 @@ Die Datei `.env` enthält die Einstellungen. Nach Änderungen den Installer erne
 | Einstellung | Bedeutung |
 |---|---|
 | `WEB_HOST` | Name oder IP des Hosts, zum Beispiel `192.168.1.20` |
-| `WEB_PORT` | Port auf dem Host, standardmäßig `8000` |
+| `WEB_PORT` | Port auf dem Host, standardmäßig `18473` |
 | `WEB_BIND_ADDRESS` | Host-Adresse für die Portfreigabe, standardmäßig `0.0.0.0` |
 | `WEB_ORIGIN` | Optional die vollständige externe Webadresse, zum Beispiel `https://druck.example.org` |
 | `FAMILY_CODE` | Gemeinsamer Code für die Familienanmeldung |
 | `DJANGO_SECRET_KEY` | Vom Installer erzeugter Anwendungsschlüssel |
 
-Im Heimnetz lautet die Adresse beispielsweise `http://192.168.1.20:8000`. Bei Hosting mit eigener Domain `WEB_HOST` auf die Domain und `WEB_ORIGIN` auf die vollständige HTTPS-Adresse setzen. Die Einrichtung der Domain und der HTTPS-Bereitstellung erfolgt beim Hosting-Anbieter.
+Im Heimnetz lautet die Adresse beispielsweise `http://192.168.1.20:18473`. Bei Hosting mit eigener Domain `WEB_HOST` auf die Domain und `WEB_ORIGIN` auf die vollständige HTTPS-Adresse setzen. Die Einrichtung der Domain und der HTTPS-Bereitstellung erfolgt beim Hosting-Anbieter.
 
 Den Dienst mit `docker compose ps` ansehen, mit `docker compose logs -f nginx web` die Ausgabe verfolgen und mit `docker compose stop` anhalten. `docker compose up -d` startet ihn erneut.
 
 ## Vorhandenen Nginx-Server verwenden
 
-Der mitgelieferte Nginx funktioniert direkt mit Docker Compose. Für einen bereits vorhandenen Nginx auf demselben Host kann `WEB_BIND_ADDRESS=127.0.0.1` in `.env` gesetzt werden. Der bestehende Nginx leitet die Webadresse dann an `http://127.0.0.1:8000` weiter. Bei geändertem `WEB_PORT` den Port entsprechend anpassen.
+Der mitgelieferte Nginx funktioniert direkt mit Docker Compose. Für einen bereits vorhandenen Nginx auf demselben Host kann `WEB_BIND_ADDRESS=127.0.0.1` in `.env` gesetzt werden. Der bestehende Nginx leitet die Webadresse dann an `http://127.0.0.1:18473` weiter. Bei geändertem `WEB_PORT` den Port entsprechend anpassen.
 
 `nginx/host-example.conf` enthält ein Beispiel für diese Weiterleitung. Den Beispieldomainnamen durch die eigene Domain ersetzen und `WEB_HOST` auf denselben Namen setzen. Für eine vorhandene HTTPS-Bereitstellung `WEB_ORIGIN` auf die vollständige Adresse setzen, etwa `https://druck.example.org`. Die HTTPS-Bereitstellung und die Domain werden am vorhandenen Webserver eingerichtet.
 

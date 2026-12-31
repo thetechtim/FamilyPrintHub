@@ -24,7 +24,7 @@ Voraussetzung ist Docker mit Docker Compose (Linux-Container). Dieses Paket wurd
    docker compose -f compose.image.yaml exec familyprinthub python manage.py setup_admin
    ```
 
-6. Im Browser `http://localhost:8000/anmelden/` öffnen. Die Admin-Anmeldung liegt unter `/admin-anmelden/`. Bei Zugriff aus dem Heimnetz `localhost` durch den Hostnamen oder die IP ersetzen.
+6. Im Browser `http://localhost:18473/anmelden/` öffnen. Die Admin-Anmeldung liegt unter `/admin-anmelden/`. Bei Zugriff aus dem Heimnetz `localhost` durch den Hostnamen oder die IP ersetzen. Ein anderer Port kann über `WEB_PORT` in `.env` eingestellt werden.
 
 ## Betrieb
 

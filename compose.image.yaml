@@ -2,7 +2,7 @@ services:
   familyprinthub:
     image: familyprinthub:1.0.0
     ports:
-      - "${WEB_BIND_ADDRESS:-0.0.0.0}:${WEB_PORT:-8000}:80"
+      - "${WEB_BIND_ADDRESS:-0.0.0.0}:${WEB_PORT:-18473}:80"
     env_file:
       - .env
     environment:
