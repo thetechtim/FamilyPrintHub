@@ -1,0 +1,22 @@
+services:
+  familyprinthub:
+    image: familyprinthub:1.0.0
+    ports:
+      - "${WEB_BIND_ADDRESS:-0.0.0.0}:${WEB_PORT:-8000}:80"
+    env_file:
+      - .env
+    environment:
+      WEB_HOST: "${WEB_HOST:-localhost}"
+      WEB_ORIGIN: "${WEB_ORIGIN:-}"
+    volumes:
+      - family_data:/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1/anmelden/', timeout=3).close()"]
+      interval: 5s
+      timeout: 5s
+      retries: 24
+      start_period: 15s
+
+volumes:
+  family_data:

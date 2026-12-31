@@ -4,6 +4,12 @@ Eine deutschsprachige Web-App für gemeinsame 3D-Druckwünsche. Alle Mitglieder 
 
 Docker Compose startet Nginx als öffentlichen Web-Einstieg und Django als internen Anwendungsdienst. Admin-Konten, Sitzungen und Druckwünsche bleiben in der SQLite-Datenbank im Volume erhalten. Nginx leitet auch Formulare und statische Dateien an die Anwendung weiter.
 
+## Fertiges Docker-Image
+
+Für den Betrieb mit einem einzigen Container gibt es das Image `familyprinthub:1.0.0` mit Django und Nginx. Das Exportpaket enthält die TAR-Datei, `compose.image.yaml`, eine Beispielkonfiguration und eine eigene Anleitung. Die Datenbank liegt weiterhin in einem Docker-Volume.
+
+Das Paket lässt sich unter Windows aus dem Projektordner mit `powershell -File scripts/export-image.ps1` erstellen. Es liegt anschließend unter `dist/familyprinthub-1.0.0`. Dort beschreibt `README.md` das Laden und Starten ohne erneuten Image-Build.
+
 ## Einfach mit Docker hosten
 
 Voraussetzung ist Docker mit Compose auf dem Host. Falls Docker fehlt, hilft die [Docker-Anleitung](https://docs.docker.com/get-docker/). Auf den Geräten der Familienmitglieder genügt ein Browser.
