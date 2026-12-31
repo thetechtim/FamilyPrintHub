@@ -7,7 +7,7 @@ DEBUG = os.environ.get("DJANGO_DEBUG", "0") == "1"
 ALLOWED_HOSTS = ['*']
 if os.environ.get("WEB_HOST"):
     ALLOWED_HOSTS.append(os.environ["WEB_HOST"].strip())
-CSRF_TRUSTED_ORIGINS = ['*'] #[os.environ["WEB_ORIGIN"]] if os.environ.get("WEB_ORIGIN") else []
+CSRF_TRUSTED_ORIGINS = [os.environ["WEB_HOST"]] if os.environ.get("WEB_HOST") else []
 FAMILY_CODE = os.environ.get("FAMILY_CODE", "")
 
 INSTALLED_APPS = [
