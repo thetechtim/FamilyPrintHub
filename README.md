@@ -14,9 +14,37 @@ Voraussetzung ist Docker mit Compose auf dem Host. Falls Docker fehlt, hilft die
 4. Das Administratorkonto nach den Anweisungen anlegen.
 5. Die angezeigte Webadresse und den Familiencode an die Mitglieder weitergeben. Mitglieder geben nur den Familiencode ein.
 
+Danach ist die Familienanmeldung unter [http://localhost:8000/anmelden/](http://localhost:8000/anmelden/) erreichbar. Für die separate Admin-Anmeldung gibt es [http://localhost:8000/admin-anmelden/](http://localhost:8000/admin-anmelden/). Die Verwaltung befindet sich unter [http://localhost:8000/admin/](http://localhost:8000/admin/). Bei einer anderen Webadresse entsprechend den Host und Port ersetzen.
+
 Der Installer erstellt die lokale Konfiguration, startet Nginx und die Anwendung und wartet auf die Datenbankmigration. Bei erneutem Start bleiben vorhandene Einstellungen und Daten erhalten.
 
 Für eine bestehende Compose-Installation genügt nach dem Aktualisieren der Projektdateien `docker compose up --build -d --wait`. Das vorhandene Volume `family_data` wird weiterverwendet.
+
+## Familiencode und Admin-Konto
+
+Der Installer erzeugt beim ersten Start einen Familiencode und zeigt ihn am Ende an. Er steht anschließend in der Datei `.env` im Projektordner als `FAMILY_CODE`. Die Datei `.env.example` enthält nur Beispielwerte.
+
+Zum Ändern den Wert in `.env` bearbeiten und im Projektordner ausführen.
+
+```sh
+docker compose up -d --force-recreate
+```
+
+Danach gilt der neue Code. Familienmitglieder müssen sich damit erneut anmelden.
+
+Es gibt keinen voreingestellten Admin-Benutzernamen und kein Standardpasswort. Beim Installer werden die Daten beim Anlegen des Kontos abgefragt. Falls noch kein Admin-Konto besteht, kann es bei laufender Anwendung so angelegt werden.
+
+```sh
+docker compose exec web python manage.py setup_admin
+```
+
+Bei einem vorhandenen Admin-Konto ändert der folgende Befehl das Passwort. `BENUTZERNAME` durch den Namen des Kontos ersetzen.
+
+```sh
+docker compose exec web python manage.py changepassword BENUTZERNAME
+```
+
+Die Konten werden in der persistenten Datenbank gespeichert. Die `.env` mit dem Familiencode sollte nur mit den Personen geteilt werden, die die Einstellungen verwalten.
 
 ## Adresse und Betrieb
 
@@ -28,7 +56,7 @@ Die Datei `.env` enthält die Einstellungen. Nach Änderungen den Installer erne
 | `WEB_PORT` | Port auf dem Host, standardmäßig `8000` |
 | `WEB_BIND_ADDRESS` | Host-Adresse für die Portfreigabe, standardmäßig `0.0.0.0` |
 | `WEB_ORIGIN` | Optional die vollständige externe Webadresse, zum Beispiel `https://druck.example.org` |
-| `FAMILY_CODE` | Code für die Registrierung |
+| `FAMILY_CODE` | Gemeinsamer Code für die Familienanmeldung |
 | `DJANGO_SECRET_KEY` | Vom Installer erzeugter Anwendungsschlüssel |
 
 Im Heimnetz lautet die Adresse beispielsweise `http://192.168.1.20:8000`. Bei Hosting mit eigener Domain `WEB_HOST` auf die Domain und `WEB_ORIGIN` auf die vollständige HTTPS-Adresse setzen. Die Einrichtung der Domain und der HTTPS-Bereitstellung erfolgt beim Hosting-Anbieter.
@@ -45,7 +73,7 @@ Die Anwendung verwendet relative Pfade ab `/`. Die Weiterleitung sollte deshalb 
 
 ## Manuell starten
 
-Wer die Konfiguration selbst erstellen möchte, kopiert `.env.example` nach `.env` und ersetzt die Beispielwerte. Danach:
+Wer die Konfiguration selbst erstellen möchte, kopiert `.env.example` nach `.env` und ersetzt insbesondere `FAMILY_CODE` und `DJANGO_SECRET_KEY` durch eigene zufällige Werte. Danach:
 
 ```sh
 docker compose up --build -d --wait
@@ -83,4 +111,4 @@ docker compose start web
 
 ## Entwicklung
 
-Für lokale Tests ohne Docker eine Python-Umgebung erstellen, `requirements.txt` installieren und `python manage.py test` ausführen. Für die Registrierung beim direkten Start muss `FAMILY_CODE` in der Umgebung gesetzt sein.
+Für lokale Tests ohne Docker eine Python-Umgebung erstellen, `requirements.txt` installieren und `python manage.py test` ausführen. Für die Familienanmeldung beim direkten Start muss `FAMILY_CODE` in der Umgebung gesetzt sein.
