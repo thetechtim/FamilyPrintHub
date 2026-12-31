@@ -28,9 +28,21 @@ if [ ! -e .env ]; then
       printf 'Bitte nur Servername oder IP ohne Port eingeben.\n' >&2
       exit 1 ;;
   esac
+  printf 'Web-Port [8000]: '
+  IFS= read -r web_port || web_port=8000
+  web_port=${web_port:-8000}
+  case "$web_port" in
+    *[!0-9]*|'')
+      printf 'Bitte einen gültigen Port zwischen 1 und 65535 eingeben.\n' >&2
+      exit 1 ;;
+  esac
+  if [ "${#web_port}" -gt 5 ] || [ "$web_port" -lt 1 ] || [ "$web_port" -gt 65535 ]; then
+    printf 'Bitte einen gültigen Port zwischen 1 und 65535 eingeben.\n' >&2
+    exit 1
+  fi
   family_code=$(od -An -N6 -tx1 /dev/urandom | tr -d ' \n' | tr '[:lower:]' '[:upper:]')
   secret=$(od -An -N32 -tx1 /dev/urandom | tr -d ' \n')
-  printf 'FAMILY_CODE=%s\nDJANGO_SECRET_KEY=%s\nWEB_HOST=%s\n' "$family_code" "$secret" "$web_host" > .env
+  printf 'FAMILY_CODE=%s\nDJANGO_SECRET_KEY=%s\nWEB_HOST=%s\nWEB_PORT=%s\n' "$family_code" "$secret" "$web_host" "$web_port" > .env
   printf 'Lokale Einstellungen wurden erstellt.\n'
 else
   printf 'Vorhandene Einstellungen werden beibehalten.\n'
@@ -56,7 +68,10 @@ if [ -z "$family_code" ]; then
 fi
 
 printf 'Container wird gebaut und die Datenbank eingerichtet. Der erste Start kann dauern.\n'
-docker compose up --build -d --wait --wait-timeout 180
+if ! docker compose up --build -d --wait --wait-timeout 180; then
+  printf 'Falls der Web-Port belegt ist, in .env WEB_PORT auf einen freien Port (z. B. 8001) ändern und erneut starten.\n' >&2
+  exit 1
+fi
 printf 'Administratorkonto einrichten oder vorhandenes Konto übernehmen.\n'
 docker compose exec web python manage.py setup_admin
 url=${web_origin:-http://${web_host:-localhost}:${web_port:-8000}}

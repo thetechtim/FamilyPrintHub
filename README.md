@@ -26,6 +26,16 @@ Der Installer erstellt die lokale Konfiguration, startet Nginx und die Anwendung
 
 Für eine bestehende Compose-Installation genügt nach dem Aktualisieren der Projektdateien `docker compose up --build -d --wait`. Das vorhandene Volume `family_data` wird weiterverwendet.
 
+### Port 8000 ist bereits belegt
+
+In der Datei `.env` im Projektordner `WEB_PORT=8001` eintragen. Falls der Eintrag schon vorhanden ist, seinen Wert ändern. Anschließend erneut starten.
+
+```sh
+docker compose up -d --wait
+```
+
+Die Anwendung ist dann unter [http://localhost:8001](http://localhost:8001) erreichbar. Falls auch dieser Port belegt ist, einen anderen freien Port wählen. Die Datenbank bleibt erhalten. Bei einer Neuinstallation fragen die Installer nach dem Web-Port.
+
 ## Familiencode und Admin-Konto
 
 Der Installer erzeugt beim ersten Start einen Familiencode und zeigt ihn am Ende an. Er steht anschließend in der Datei `.env` im Projektordner als `FAMILY_CODE`. Die Datei `.env.example` enthält nur Beispielwerte.
