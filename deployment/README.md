@@ -33,3 +33,7 @@ Die Datenbank wird beim Start eingerichtet und im Docker-Volume `family_data` ge
 Den Familiencode kann man in `.env` ändern. Danach `docker compose -f compose.image.yaml up -d --force-recreate` ausführen. Konten und Wünsche bleiben erhalten.
 
 **Wichtig** `down -v` löscht auch das Datenbank-Volume. Vor dem Umzug oder Löschen eine Datenbanksicherung erstellen. Die Anleitung zur Sicherung in der Projekt-README verwendet den Dienstnamen `web`. In diesem Paket heißt er `familyprinthub`.
+
+## Deinstallation
+
+Im selben Ordner unter Windows `uninstall.cmd --image` oder unter Linux `sh uninstall.sh --image` ausführen. Die Container werden entfernt. Datenbank und `.env` bleiben standardmäßig erhalten und können auf ausdrückliche Bestätigung ebenfalls gelöscht werden. Images und Projektdateien bleiben erhalten.

@@ -79,6 +79,14 @@ Im Heimnetz lautet die Adresse beispielsweise `http://192.168.1.20:18473`. Bei H
 
 Den Dienst mit `docker compose ps` ansehen, mit `docker compose logs -f nginx web` die Ausgabe verfolgen und mit `docker compose stop` anhalten. `docker compose up -d` startet ihn erneut.
 
+## Deinstallation
+
+Im ursprünglichen Projektordner unter Windows `uninstall.cmd` doppelt anklicken oder unter Linux `sh uninstall.sh` ausführen. Docker muss laufen. Der Deinstaller entfernt die Container und das zugehörige Docker-Netzwerk.
+
+Standardmäßig bleiben Datenbank und `.env` erhalten. Wer auch Konten, Wünsche und Einstellungen endgültig löschen möchte, bestätigt die entsprechende Frage nochmals. Vorher bei Bedarf eine Sicherung erstellen. Docker-Images und Projektdateien bleiben erhalten.
+
+Bei mehreren Compose-Dateien wird standardmäßig `compose.yaml` verwendet. Für die Installation mit dem fertigen Image `uninstall.cmd --image` oder `sh uninstall.sh --image` ausführen. Dabei denselben Ordner verwenden wie beim Start der Anwendung.
+
 ## Vorhandenen Nginx-Server verwenden
 
 Der mitgelieferte Nginx funktioniert direkt mit Docker Compose. Für einen bereits vorhandenen Nginx auf demselben Host kann `WEB_BIND_ADDRESS=127.0.0.1` in `.env` gesetzt werden. Der bestehende Nginx leitet die Webadresse dann an `http://127.0.0.1:18473` weiter. Bei geändertem `WEB_PORT` den Port entsprechend anpassen.
